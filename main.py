@@ -8,8 +8,8 @@ from pydantic import BaseModel
 
 app = FastAPI()
 
-if os.getenv("GOOGLE_CREDENTIALS"):
-    gc = gspread.service_account_from_dict(json.loads(os.environ["GOOGLE_CREDENTIALS"]))
+if os.path.exists("/etc/secrets/credentials.json"):
+    gc = gspread.service_account(filename="/etc/secrets/credentials.json")
 else:
     gc = gspread.service_account(filename="credentials.json")
 planilha = gc.open("Ficha de treino").sheet1
