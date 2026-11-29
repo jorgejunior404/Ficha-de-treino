@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ficha de treino</title>
+  <style>
+    button {
+  margin-top: 1rem;
+  padding: .7rem 1.5rem;
+  background: #5fb0d3;
+  color: #19243f;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover { background: #7cc4e4; }
+button:active { transform: scale(.97); }
+    body { font-family: system-ui, sans-serif; background: #19243f; color: #e2e8f0; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+    h1 { color: #5fb0d3; }
+    h2 { color: #5fb0d3; margin-top: 2.5rem; }
+    nav a { color: #5fb0d3; margin-right: 1rem; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: .6rem; text-align: left; border-bottom: 1px solid #334155; }
+    th { color: #94a3b8; }
+    .obs { color: #94a3b8; font-size: .9rem; }
+    input[type="number"] {
+  background: #0f172a;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  padding: .4rem;
+  text-align: center;
+}
+  </style>
+</head>
+<body>
+  <h1>Ficha de treino</h1>
+  <nav>
+    <a href="#push">Push</a>
+    <a href="#pull">Pull</a>
+    <a href="#legs-a">Legs A</a>
+    <a href="#upper">Upper</a>
+    <a href="#lower-b">Lower B</a>
+  </nav>
+
+  <h2 id="push">Segunda: PUSH</h2>
+  <table>
+    <tr><th>Exercício</th><th>Séries x Reps</th><th>Descanso</th><th>RIR</th><th>Alternativa</th><th>Carga</th></tr>
+    <tr><td>Supino reto (barra ou halteres)</td><td>4 x 6-10</td><td>2-3 min</td><td>1-2</td><td>Supino na máquina ou flexão com carga</td><td><input type="number" style="width:70px"></td></tr>
+    <tr><td>Supino inclinado com halteres</td><td>3 x 8-12</td><td>2 min</td><td>1-2</td><td>Supino inclinado no smith</td><td><input type="number" style="width:70px"></td></tr>
+    <tr><td>Desenvolvimento com halteres sentado</td><td>3 x 8-12</td><td>2 min</td><td>1-2</td><td>Desenvolvimento na máquina</td><td><input type="number" style="width:70px"></td></tr>
+    <tr><td>Elevação lateral</td><td>4 x 12-15</td><td>60-90 s</td><td>0-1</td><td>Elevação lateral na polia</td><td><input type="number" style="width:70px"></td></tr>
+    <tr><td>Tríceps corda na polia</td><td>3 x 10-15</td><td>60-90 s</td><td>0-1</td><td>Mergulho no banco</td><td><input type="number" style="width:70px"></td></tr>
+    <tr><td>Tríceps testa (barra W ou halteres)</td><td>3 x 10-12</td><td>90 s</td><td>1</td><td>Tríceps francês unilateral</td><td><input type="number" style="width:70px"></td></tr>
+  </table>
+  <button onclick="salvarTreino(this)">Salvar treino</button>
+
+  <h2 id="pull">Terça: PULL + corrida Z2</h2>
+  <table>
+    <tr><th>Exercício</th><th>Séries x Reps</th><th>Descanso</th><th>RIR</th><th>Alternativa</th><th>Carga</th></tr>  
+    <tr><td>Barra fixa (com elástico se preciso) ou puxada frente</td><td>4 x 6-10</td><td>2-3 min</td><td>1-2</td><td>Puxada na polia alta</td><td><input type="number" style="width:70px"></td></tr>
+    <tr><td>Remada curvada com barra</td><td>4 x 8-10</td><td>2 min</td><td>1-2</td><td>Remada cavalinho ou máquina</td><td><input type="number" style="width:70px"></td></tr>
+    <tr><td>Remada baixa (triângulo)</td><td>3 x 10-12</td><td>90 s</td><td>1</td><td>Remada unilateral com halter</td><td><input type="number" style="width:70px"></td></tr>
+    <tr><td>Face pull</td><td>3 x 12-15</td><td>60 s</td><td>1</td><td>Crucifixo inverso na máquina</td><td><input type="number" style="width:70px"></td></tr>
+    <tr><td>Rosca direta (barra W)</td><td>3 x 8-12</td><td>90 s</td><td>1</td><td>Rosca na polia</td><td><input type="number" style="width:70px"></td></tr>
+    <tr><td>Rosca martelo</td><td>3 x 10-12</td><td>60-90 s</td><td>0-1</td><td>Rosca alternada</td><td><input type="number" style="width:70px"></td></tr>
+  </table>
+  <button onclick="salvarTreino(this)">Salvar treino</button>
+  <p class="obs">Depois: corrida Z2 contínua.</p>
+
+  <h2 id="legs-a">Quarta: LEGS A (quadríceps)</h2>
+  <table>
+    <tr><th>Exercício</th><th>Séries x Reps</th><th>Descanso</th><th>RIR</th><th>Alternativa</th><th>Carga</th></tr>
+    <tr><td>Agachamento livre (ou no smith)</td><td>4 x 6-10</td><td>3 min</td><td>1-2</td><td>Agachamento goblet ou hack</td><td><input type="number" style="width:70px"></td></tr>
+    <tr><td>Leg press 45°</td><td>3 x 10-12</td><td>2 min</td><td>1-2</td><td>Hack machine</td><td><input type="number" style="width:70px"></td></tr>
+    <tr><td>Cadeira extensora</td><td>3 x 12-15</td><td>90 s</td><td>0-1</td><td>Agachamento búlgaro leve</td><td><input type="number" style="width:70px"></td></tr>
+    <tr><td>Mesa flexora</td><td>3 x 10-12</td><td>90 s</td><td>1</td><td>Flexora em pé</td><td><input type="number" style="width:70px"></td></tr>
+    <tr><td>Panturrilha em pé</td><td>4 x 10-15</td><td>60 s</td><td>0-1</td><td>Panturrilha no leg press</td><td><input type="number" style="width:70px"></td></tr>
+  </table>
+  <button onclick="salvarTreino(this)">Salvar treino</button>
+  <h2 id="upper">Quinta: UPPER (superior completo)</h2>
+  <table>
+    <tr><th>Exercício</th><th>Séries x Reps</th><th>Descanso</th><th>RIR</th><th>Alternativa</th><th>Carga</th></tr>
+    <tr><td>Supino inclinado (barra ou máquina)</td><td>3 x 6-10</td><td>2 min</td><td>1-2</td><td>Supino inclinado com halteres</td><td><input type="number" style="width:70px"></td></tr>
+    <tr><td>Puxada frente, pegada aberta</td><td>3 x 8-12</td><td>2 min</td><td>1-2</td><td>Barra fixa</td><td><input type="number" style="width:70px"></td></tr>
+    <tr><td>Desenvolvimento na máquina ou Arnold</td><td>3 x 8-12</td><td>2 min</td><td>1-2</td><td>Desenvolvimento com halteres</td><td><input type="number" style="width:70px"></td></tr>
+    <tr><td>Remada na máquina com peito apoiado</td><td>2 x 10-12</td><td>90 s</td><td>1</td><td>Remada baixa na polia</td><td><input type="number" style="width:70px"></td></tr>
+    <tr><td>Elevação lateral</td><td>3 x 15-20</td><td>60 s</td><td>0-1</td><td>Elevação lateral na polia</td><td><input type="number" style="width:70px"></td></tr>
+    <tr><td>Super-série: rosca alternada + tríceps na polia</td><td>2 x 10-12 cada</td><td>90 s</td><td>1</td><td>Rosca na polia + tríceps francês</td><td><input type="number" style="width:70px"></td></tr>
+  </table>
+  <button onclick="salvarTreino(this)">Salvar treino</button>
+  <h2 id="lower-b">Sexta: LOWER B (posterior, glúteos, core)</h2>
+  <table>
+    <tr><th>Exercício</th><th>Séries x Reps</th><th>Descanso</th><th>RIR</th><th>Alternativa</th><th>Carga</th></tr>
+    <tr><td>Stiff (levantamento terra romeno)</td><td>4 x 8-10</td><td>2-3 min</td><td>1-2</td><td>Stiff com halteres</td><td><input type="number" style="width:70px"></td></tr>
+    <tr><td>Hip thrust</td><td>3 x 8-12</td><td>2 min</td><td>1-2</td><td>Glúteo na máquina</td><td><input type="number" style="width:70px"></td></tr>
+    <tr><td>Agachamento búlgaro</td><td>3 x 8-10 por perna</td><td>90 s a 2 min</td><td>1-2</td><td>Afundo com halteres</td><td><input type="number" style="width:70px"></td></tr>
+    <tr><td>Flexora sentada</td><td>3 x 10-12</td><td>90 s</td><td>1</td><td>Mesa flexora</td><td><input type="number" style="width:70px"></td></tr>
+    <tr><td>Panturrilha sentada</td><td>4 x 12-15</td><td>60 s</td><td>0-1</td><td>Panturrilha no leg press</td><td><input type="number" style="width:70px"></td></tr>
+    <tr><td>Prancha</td><td>3 x 40-60 s</td><td>45 s</td><td>-</td><td>Prancha lateral</td><td><input type="number" style="width:70px"></td></tr>
+    <tr><td>Elevação de pernas ou abdominal na polia</td><td>3 x 12-15</td><td>45-60 s</td><td>1</td><td>Abdominal máquina</td><td><input type="number" style="width:70px"></td></tr>
+  </table>
+  <button onclick="salvarTreino(this)">Salvar treino</button>
+</body>
+<table>
+<h2>historico</h2>
+<div id="historico"></div>
+<script>
+  async function salvarTreino(botao) {
+    const tabela = botao.previousElementSibling;
+    const treino = tabela.previousElementSibling.textContent;
+    const hoje = new Date().toLocaleDateString("sv-SE");
+    const registros = JSON.parse(localStorage.getItem("treinos")) || [];
+    const novos = [];
+
+    tabela.querySelectorAll("tr").forEach(linha => {
+      const input = linha.querySelector("input");
+      if (!input || !input.value) return;
+      novos.push({
+        data: hoje,
+        treino: treino,
+        exercicio: linha.cells[0].textContent,
+        carga: Number(input.value)
+      });
+    });
+
+    if (novos.length === 0) return;
+
+    localStorage.setItem("treinos", JSON.stringify(registros.concat(novos)));
+
+    try {
+      const resposta = await fetch("/treinos", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(novos)
+      });
+      const dados = await resposta.json();
+      alert("Treino salvo! Enviados à planilha: " + dados.recebidos);
+    } catch (erro) {
+      alert("A API não respondeu. Treino NÃO foi para a planilha.");
+    }
+  }
+
+  // setinhas de 5 em 5 e mínimo zero
+  document.querySelectorAll('input[type="number"]').forEach(campo => {
+    campo.min = 0;
+    campo.step = 5;
+  });
+
+  // bloquear negativo digitado
+  document.addEventListener("input", evento => {
+    const campo = evento.target;
+    if (campo.type === "number" && campo.value < 0) {
+      campo.value = 0;
+    }
+  });
+
+  // mostrar a última carga de cada exercício (em cinza)
+  const ultimasCargas = {};
+  (JSON.parse(localStorage.getItem("treinos")) || []).forEach(r => {
+    ultimasCargas[r.exercicio] = r.carga;
+  });
+  document.querySelectorAll("tr").forEach(linha => {
+    const input = linha.querySelector("input");
+    if (!input) return;
+    const nome = linha.cells[0].textContent;
+    if (ultimasCargas[nome]) {
+      input.placeholder = ultimasCargas[nome] + " kg";
+    }
+  });
+</script> 
+</body>
+</html>
