@@ -1,6 +1,8 @@
 import json
 import os
 import gspread
+import base64
+import json
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
@@ -8,8 +10,9 @@ from pydantic import BaseModel
 
 app = FastAPI()
 
-if os.path.exists("/etc/secrets/credentials.json"):
-    gc = gspread.service_account(filename="/etc/secrets/credentials.json")
+if os.getenv("GOOGLE_CREDENTIALS_B64"):
+    info = json.loads(base64.b64decode(os.environ["GOOGLE_CREDENTIALS_B64"]))
+    gc = gspread.service_account_from_dict(info)
 else:
     gc = gspread.service_account(filename="credentials.json")
 planilha = gc.open("Ficha de treino").sheet1
