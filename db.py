@@ -6,8 +6,8 @@ from sqlalchemy.orm import (DeclarativeBase, Mapped, mapped_column,
                             relationship, sessionmaker)
 
 URL = os.getenv("DATABASE_URL", "sqlite:///treinos.db")
-if URL.startswith("postgres://"):
-    URL = URL.replace("postgres://", "postgresql+psycopg2://", 1)
+if URL.startswith(("postgres://", "postgresql://")):
+    URL = "postgresql+psycopg2://" + URL.split("://", 1)[1]
 
 engine = create_engine(URL, pool_pre_ping=True)
 SessionLocal = sessionmaker(bind=engine)
