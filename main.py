@@ -103,7 +103,7 @@ def prs(f=Depends(F), db: Session = Depends(get_db)):
     w, p = f
     return q(db, f"""
         SELECT exercicio, grupo_muscular, MAX(carga) AS pr_carga,
-               ROUND(MAX(rm_estimado), 1) AS rm_estimado, COUNT(*) AS series
+               ROUND(CAST(MAX(rm_estimado) AS NUMERIC), 1) AS rm_estimado, COUNT(*) AS series
         FROM v_series WHERE {w} GROUP BY exercicio, grupo_muscular
         ORDER BY pr_carga DESC""", p)
 
@@ -112,7 +112,7 @@ def evolucao(f=Depends(F), db: Session = Depends(get_db)):
     w, p = f
     return q(db, f"""
         SELECT data, exercicio, MAX(carga) AS carga,
-               ROUND(MAX(rm_estimado), 1) AS rm_estimado, SUM(volume) AS volume
+               ROUND(CAST(MAX(rm_estimado) AS NUMERIC), 1) AS rm_estimado, SUM(volume) AS volume
         FROM v_series WHERE {w} GROUP BY data, exercicio ORDER BY data""", p)
 
 @app.get("/metricas/progresso")
