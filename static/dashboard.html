@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060912">
+<title>Dashboard de treino</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7"></script>
+<style>
+  :root{
+    --bg:#060912; --card:#0d1424; --card2:#111b30; --bord:#1b2a4a;
+    --txt:#e6edf8; --mut:#7f92b5;
+    --azul:#3b82f6; --ciano:#22d3ee; --verde:#2dd4bf; --ambar:#fbbf24; --violeta:#818cf8; --verm:#f87171;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:18px 16px 96px;color:var(--txt);font-family:system-ui,-apple-system,sans-serif;
+       background:radial-gradient(900px 500px at 85% -10%,rgba(59,130,246,.18),transparent 60%),
+                  radial-gradient(700px 400px at -10% 10%,rgba(34,211,238,.08),transparent 55%),var(--bg);
+       min-height:100vh}
+  .wrap{max-width:1100px;margin:auto}
+  h1{font-size:1.5rem;margin:0 0 18px;display:flex;align-items:center;gap:10px}
+  h1 small{font-size:.8rem;color:var(--mut);font-weight:400}
+  h2{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0 0 12px;font-weight:700}
+  .card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--bord);border-radius:16px;padding:16px;min-width:0;
+        box-shadow:0 8px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.03)}
+
+  .filtros{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px}
+  label{font-size:.7rem;color:var(--mut);display:flex;flex-direction:column;gap:4px;text-transform:uppercase;letter-spacing:.05em}
+  select,input,button{padding:10px;background:var(--card);color:var(--txt);border:1px solid var(--bord);border-radius:10px;font:inherit;text-transform:none;letter-spacing:0}
+  select:focus,input:focus{outline:none;border-color:var(--azul);box-shadow:0 0 0 3px rgba(59,130,246,.25)}
+  button{cursor:pointer;align-self:end;background:linear-gradient(135deg,var(--azul),#1d4ed8);border:0;font-weight:600}
+  button:active{transform:scale(.97)}
+
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px}
+  .kpi{position:relative;overflow:hidden;padding-top:18px}
+  .kpi::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--c)}
+  .kpi::after{content:"";position:absolute;right:-20px;top:-20px;width:80px;height:80px;border-radius:50%;background:var(--c);opacity:.12}
+  .kpi span{font-size:.7rem;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+  .kpi b{display:block;font-size:1.7rem;margin-top:6px;color:var(--c)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}
+  .full{grid-column:1/-1}
+  .chart{position:relative;height:290px}
+  .head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+  .head h2{margin:0}
+  .head select{padding:6px 8px;font-size:.85rem}
+
+  .cal{display:grid;grid-template-rows:repeat(7,16px);grid-auto-flow:column;grid-auto-columns:16px;gap:4px;overflow-x:auto;padding-bottom:6px}
+  .cal i{border-radius:4px;background:#101a2e}
+  .leg{display:flex;align-items:center;gap:6px;font-size:.7rem;color:var(--mut);margin-top:8px}
+  .leg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+
+  table{width:100%;border-collapse:collapse;font-size:.9rem}
+  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--bord)}
+  th{color:var(--mut);font-weight:700;font-size:.7rem;text-transform:uppercase;letter-spacing:.05em}
+  tr:hover td{background:rgba(59,130,246,.06)}
+  .tbl{overflow-x:auto;max-height:360px;overflow-y:auto}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:middle}
+  .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:700;font-size:.8rem}
+  .up{background:rgba(45,212,191,.15);color:var(--verde)}
+  .down{background:rgba(248,113,113,.15);color:var(--verm)}
+  .flat{background:rgba(127,146,181,.15);color:var(--mut)}
+  .medal{margin-left:6px}
+  #erro{display:none;background:#2a1018;border:1px solid #5b1f2b;color:#fca5a5;padding:12px;border-radius:10px;margin-bottom:12px}
+
+  .btn-voltar{position:fixed;bottom:20px;right:20px;padding:12px 18px;background:linear-gradient(135deg,var(--azul),#1d4ed8);color:#fff;
+              border-radius:999px;text-decoration:none;font-size:14px;font-weight:600;box-shadow:0 6px 20px rgba(59,130,246,.45)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>💪 Meu progresso <small>evolução, volume e recordes</small></h1>
+  <div id="erro"></div>
+
+  <div class="filtros">
+    <label>De <input type="date" id="de"></label>
+    <label>Até <input type="date" id="ate"></label>
+    <label>Treino <select id="treino"><option value="">Todos</option></select></label>
+    <label>Grupo <select id="grupo"><option value="">Todos</option></select></label>
+    <label>Exercício <select id="exercicio"><option value="">Todos</option></select></label>
+    <button id="limpar">Limpar</button>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="grid">
+    <div class="card full">
+      <div class="head">
+        <h2>Evolução por exercício</h2>
+        <select id="metrica">
+          <option value="carga">Carga (kg)</option>
+          <option value="rm_estimado">1RM estimado</option>
+          <option value="volume">Volume</option>
+        </select>
+      </div>
+      <div class="chart"><canvas id="cEvo"></canvas></div>
+    </div>
+
+    <div class="card"><h2>Volume e treinos por semana</h2><div class="chart"><canvas id="cSem"></canvas></div></div>
+    <div class="card"><h2>Séries por grupo muscular</h2><div class="chart"><canvas id="cGrupos"></canvas></div></div>
+    <div class="card"><h2>Recordes · PR de carga</h2><div class="chart"><canvas id="cPrs"></canvas></div></div>
+    <div class="card">
+      <h2>Frequência · últimas 16 semanas</h2>
+      <div class="cal" id="cal"></div>
+      <div class="leg">menos <i style="background:rgba(34,211,238,.3)"></i><i style="background:rgba(34,211,238,.6)"></i><i style="background:rgba(34,211,238,1)"></i> mais</div>
+    </div>
+
+    <div class="card full">
+      <h2>Ganho de carga por exercício</h2>
+      <div class="tbl"><table>
+        <thead><tr><th>Exercício</th><th>Inicial</th><th>Atual</th><th>Ganho</th></tr></thead>
+        <tbody id="tbProg"></tbody>
+      </table></div>
+    </div>
+  </div>
+</div>
+
+<a href="/" class="btn-voltar">← Registrar treino</a>
+
+<script>
+const $ = id => document.getElementById(id);
+const CAMPOS = ['de', 'ate', 'treino', 'grupo', 'exercicio'];
+const fmt = n => Number(n || 0).toLocaleString('pt-BR');
+const fdata = d => d.split('-').reverse().slice(0, 2).join('/');
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+const C = { azul:'#3b82f6', ciano:'#22d3ee', verde:'#2dd4bf', ambar:'#fbbf24', violeta:'#818cf8', verm:'#f87171' };
+const PALETA = ['#38bdf8', '#3b82f6', '#818cf8', '#2dd4bf', '#22d3ee', '#6366f1', '#60a5fa', '#14b8a6', '#a78bfa', '#0ea5e9'];
+const corEx = {};                                   // mesma cor do exercício em todo o dashboard
+const cor = nome => corEx[nome] ??= PALETA[Object.keys(corEx).length % PALETA.length];
+const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${a})`; };
+
+Chart.defaults.color = '#7f92b5';
+Chart.defaults.borderColor = 'rgba(27,42,74,.7)';
+Chart.defaults.maintainAspectRatio = false;
+Chart.defaults.font.family = 'system-ui, sans-serif';
+Chart.defaults.plugins.tooltip.backgroundColor = '#0b1222';
+Chart.defaults.plugins.tooltip.borderColor = '#1b2a4a';
+Chart.defaults.plugins.tooltip.borderWidth = 1;
+Chart.defaults.plugins.tooltip.padding = 10;
+Chart.defaults.plugins.legend.labels.usePointStyle = true;
+Chart.defaults.plugins.legend.labels.boxWidth = 8;
+
+const charts = {};
+const draw = (id, cfg) => { charts[id]?.destroy(); charts[id] = new Chart($(id), cfg); };
+const grad = (c1, c2, horiz = false) => ctx => {
+  const a = ctx.chart.chartArea; if (!a) return c1;
+  const g = horiz ? ctx.chart.ctx.createLinearGradient(a.left, 0, a.right, 0)
+                  : ctx.chart.ctx.createLinearGradient(0, a.top, 0, a.bottom);
+  g.addColorStop(0, c1); g.addColorStop(1, c2);
+  return g;
+};
+
+const qs = () => {
+  const p = new URLSearchParams();
+  CAMPOS.forEach(k => $(k).value && p.set(k, $(k).value));
+  return p.toString();
+};
+const get = async path => {
+  const s = qs();
+  const r = await fetch(path + (s ? '?' + s : ''));
+  if (!r.ok) throw new Error(`${path} → ${r.status}`);
+  return r.json();
+};
+
+function kpis(r) {
+  const itens = [
+    [r.sessoes, 'treinos', C.azul], [r.series, 'séries', C.ciano],
+    [fmt(r.volume_total) + ' kg', 'volume total', C.ambar],
+    [r.exercicios, 'exercícios', C.violeta], [r.ultimo ? fdata(r.ultimo) : '—', 'último treino', C.verde],
+  ];
+  $('kpis').innerHTML = itens.map(([v, l, c]) =>
+    `<div class="card kpi" style="--c:${c}"><span>${l}</span><b>${v ?? 0}</b></div>`).join('');
+}
+
+function evolucao(rows) {
+  const m = $('metrica').value;
+  const por = {};
+  rows.forEach(r => (por[r.exercicio] ??= []).push(r));
+  let nomes = Object.keys(por);
+  if (!$('exercicio').value)
+    nomes = nomes.sort((a, b) => por[b].length - por[a].length).slice(0, 5);
+  const labels = [...new Set(rows.map(r => r.data))].sort();
+  const unico = nomes.length === 1;
+  const datasets = nomes.map(n => {
+    const c = cor(n), mp = Object.fromEntries(por[n].map(r => [r.data, r[m]]));
+    return {
+      label: n, data: labels.map(d => mp[d] ?? null), spanGaps: true, tension: .35,
+      borderColor: c, borderWidth: 2.5, pointBackgroundColor: c, pointBorderColor: '#060912', pointBorderWidth: 2, pointRadius: 4, pointHoverRadius: 6,
+      fill: unico, backgroundColor: unico ? grad(rgba(c, .35), rgba(c, 0)) : c,
+    };
+  });
+  draw('cEvo', { type: 'line', data: { labels: labels.map(fdata), datasets }, options: { interaction: { mode: 'index', intersect: false } } });
+}
+
+function semanal(rows) {
+  draw('cSem', {
+    data: {
+      labels: rows.map(r => r.semana),
+      datasets: [
+        { type: 'bar', label: 'Volume', data: rows.map(r => r.volume), backgroundColor: grad(C.azul, rgba(C.azul, .25)), borderRadius: 6, yAxisID: 'y' },
+        { type: 'line', label: 'Treinos', data: rows.map(r => r.treinos), borderColor: C.ambar, backgroundColor: C.ambar, pointBorderColor: '#060912', pointRadius: 4, tension: .3, yAxisID: 'y1' },
+      ],
+    },
+    options: { scales: { y: { beginAtZero: true }, y1: { position: 'right', beginAtZero: true, grid: { drawOnChartArea: false }, ticks: { precision: 0 } } } },
+  });
+}
+
+function grupos(rows) {
+  draw('cGrupos', {
+    type: 'doughnut',
+    data: { labels: rows.map(r => r.grupo), datasets: [{ data: rows.map(r => r.series), backgroundColor: rows.map((_, i) => PALETA[i % PALETA.length]), borderColor: '#0d1424', borderWidth: 3 }] },
+    options: { cutout: '62%', plugins: { legend: { position: 'right' } } },
+  });
+}
+
+function prs(rows) {
+  const top = rows.slice(0, 10);
+  draw('cPrs', {
+    type: 'bar',
+    data: { labels: top.map(r => r.exercicio), datasets: [{ label: 'PR (kg)', data: top.map(r => r.pr_carga), backgroundColor: grad(rgba(C.verde, .35), C.verde, true), borderRadius: 6 }] },
+    options: { indexAxis: 'y', plugins: { legend: { display: false } } },
+  });
+}
+
+function calendario(rows) {
+  const mp = Object.fromEntries(rows.map(r => [r.data, r.series]));
+  const max = Math.max(1, ...Object.values(mp));
+  const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+  const ini = new Date(hoje);
+  ini.setDate(ini.getDate() - ((hoje.getDay() + 6) % 7) - 7 * 15);
+  let html = '';
+  for (let d = new Date(ini); d <= hoje; d.setDate(d.getDate() + 1)) {
+    const k = iso(d), n = mp[k] || 0;
+    const bg = n ? `background:rgba(34,211,238,${(.3 + .7 * n / max).toFixed(2)})` : '';
+    html += `<i style="${bg}" title="${fdata(k)}: ${n} séries"></i>`;
+  }
+  $('cal').innerHTML = html;
+}
+
+function progresso(rows) {
+  const medalhas = ['🥇', '🥈', '🥉'];
+  $('tbProg').innerHTML = rows.map((r, i) => {
+    const g = r.ganho_pct;
+    const cls = g > 0 ? 'up' : g < 0 ? 'down' : 'flat';
+    const txt = g == null ? '—' : (g > 0 ? '+' : '') + g + '%';
+    return `<tr><td><span class="dot" style="background:${cor(r.exercicio)}"></span>${r.exercicio}<span class="medal">${g > 0 ? medalhas[i] || '' : ''}</span></td>
+            <td>${r.inicial} kg</td><td>${r.atual} kg</td><td><span class="pill ${cls}">${txt}</span></td></tr>`;
+  }).join('') || '<tr><td colspan="4">Sem dados no período.</td></tr>';
+}
+
+async function carregar() {
+  $('erro').style.display = 'none';
+  try {
+    const [res, evo, sem, gr, pr, cal, prog] = await Promise.all([
+      get('/metricas/resumo'), get('/metricas/evolucao'), get('/metricas/semanal'),
+      get('/metricas/grupos'), get('/metricas/prs'), get('/metricas/calendario'),
+      get('/metricas/progresso'),
+    ]);
+    kpis(res); evolucao(evo); semanal(sem); grupos(gr); prs(pr); calendario(cal); progresso(prog);
+  } catch (e) {
+    $('erro').textContent = 'Erro ao carregar dados: ' + e.message;
+    $('erro').style.display = 'block';
+  }
+}
+
+async function init() {
+  try {
+    const f = await (await fetch('/filtros')).json();
+    const preencher = (id, lista) => lista.forEach(v => $(id).add(new Option(v, v)));
+    preencher('treino', f.treinos); preencher('grupo', f.grupos); preencher('exercicio', f.exercicios);
+    f.exercicios.forEach(cor);                      // fixa a cor de cada exercício
+  } catch (e) { /* segue sem opções de filtro */ }
+  [...CAMPOS, 'metrica'].forEach(id => $(id).addEventListener('change', carregar));
+  $('limpar').onclick = () => { CAMPOS.forEach(k => $(k).value = ''); carregar(); };
+  carregar();
+}
+init();
+</script>
+</body>
+</html>
