@@ -1,0 +1,59 @@
+{
+  "treinos": [
+    {
+      "nome": "Push", "dia": "Segunda", "titulo": "PUSH",
+      "itens": [
+        {"exercicio": "Supino reto (barra ou halteres)", "series": 4, "reps": "6-10", "descanso": "2-3 min", "rir": "1-2", "alternativa": "Supino na máquina ou flexão com carga"},
+        {"exercicio": "Supino inclinado com halteres", "series": 3, "reps": "8-12", "descanso": "2 min", "rir": "1-2", "alternativa": "Supino inclinado no smith"},
+        {"exercicio": "Desenvolvimento com halteres sentado", "series": 3, "reps": "8-12", "descanso": "2 min", "rir": "1-2", "alternativa": "Desenvolvimento na máquina"},
+        {"exercicio": "Elevação lateral", "series": 4, "reps": "12-15", "descanso": "60-90 s", "rir": "0-1", "alternativa": "Elevação lateral na polia"},
+        {"exercicio": "Tríceps corda na polia", "series": 3, "reps": "10-15", "descanso": "60-90 s", "rir": "0-1", "alternativa": "Mergulho no banco"},
+        {"exercicio": "Tríceps testa (barra W ou halteres)", "series": 3, "reps": "10-12", "descanso": "90 s", "rir": "1", "alternativa": "Tríceps francês unilateral"}
+      ]
+    },
+    {
+      "nome": "Pull", "dia": "Terça", "titulo": "PULL + corrida Z2", "obs": "Depois: corrida Z2 contínua.",
+      "itens": [
+        {"exercicio": "Barra fixa (com elástico se preciso) ou puxada frente", "series": 4, "reps": "6-10", "descanso": "2-3 min", "rir": "1-2", "alternativa": "Puxada na polia alta"},
+        {"exercicio": "Remada curvada com barra", "series": 4, "reps": "8-10", "descanso": "2 min", "rir": "1-2", "alternativa": "Remada cavalinho ou máquina"},
+        {"exercicio": "Remada baixa (triângulo)", "series": 3, "reps": "10-12", "descanso": "90 s", "rir": "1", "alternativa": "Remada unilateral com halter"},
+        {"exercicio": "Face pull", "series": 3, "reps": "12-15", "descanso": "60 s", "rir": "1", "alternativa": "Crucifixo inverso na máquina"},
+        {"exercicio": "Rosca direta (barra W)", "series": 3, "reps": "8-12", "descanso": "90 s", "rir": "1", "alternativa": "Rosca na polia"},
+        {"exercicio": "Rosca martelo", "series": 3, "reps": "10-12", "descanso": "60-90 s", "rir": "0-1", "alternativa": "Rosca alternada"}
+      ]
+    },
+    {
+      "nome": "Legs A", "dia": "Quarta", "titulo": "LEGS A (quadríceps)",
+      "itens": [
+        {"exercicio": "Agachamento livre (ou no smith)", "series": 4, "reps": "6-10", "descanso": "3 min", "rir": "1-2", "alternativa": "Agachamento goblet ou hack"},
+        {"exercicio": "Leg press 45°", "series": 3, "reps": "10-12", "descanso": "2 min", "rir": "1-2", "alternativa": "Hack machine"},
+        {"exercicio": "Cadeira extensora", "series": 3, "reps": "12-15", "descanso": "90 s", "rir": "0-1", "alternativa": "Agachamento búlgaro leve"},
+        {"exercicio": "Mesa flexora", "series": 3, "reps": "10-12", "descanso": "90 s", "rir": "1", "alternativa": "Flexora em pé"},
+        {"exercicio": "Panturrilha em pé", "series": 4, "reps": "10-15", "descanso": "60 s", "rir": "0-1", "alternativa": "Panturrilha no leg press"}
+      ]
+    },
+    {
+      "nome": "Upper", "dia": "Quinta", "titulo": "UPPER (superior completo)",
+      "itens": [
+        {"exercicio": "Supino inclinado (barra ou máquina)", "series": 3, "reps": "6-10", "descanso": "2 min", "rir": "1-2", "alternativa": "Supino inclinado com halteres"},
+        {"exercicio": "Puxada frente, pegada aberta", "series": 3, "reps": "8-12", "descanso": "2 min", "rir": "1-2", "alternativa": "Barra fixa"},
+        {"exercicio": "Desenvolvimento na máquina ou Arnold", "series": 3, "reps": "8-12", "descanso": "2 min", "rir": "1-2", "alternativa": "Desenvolvimento com halteres"},
+        {"exercicio": "Remada na máquina com peito apoiado", "series": 2, "reps": "10-12", "descanso": "90 s", "rir": "1", "alternativa": "Remada baixa na polia"},
+        {"exercicio": "Elevação lateral", "series": 3, "reps": "15-20", "descanso": "60 s", "rir": "0-1", "alternativa": "Elevação lateral na polia"},
+        {"exercicio": "Super-série: rosca alternada + tríceps na polia", "series": 2, "reps": "10-12 cada", "descanso": "90 s", "rir": "1", "alternativa": "Rosca na polia + tríceps francês"}
+      ]
+    },
+    {
+      "nome": "Lower B", "dia": "Sexta", "titulo": "LOWER B (posterior, glúteos, core)",
+      "itens": [
+        {"exercicio": "Stiff (levantamento terra romeno)", "series": 4, "reps": "8-10", "descanso": "2-3 min", "rir": "1-2", "alternativa": "Stiff com halteres"},
+        {"exercicio": "Hip thrust", "series": 3, "reps": "8-12", "descanso": "2 min", "rir": "1-2", "alternativa": "Glúteo na máquina"},
+        {"exercicio": "Agachamento búlgaro", "series": 3, "reps": "8-10 por perna", "descanso": "90 s a 2 min", "rir": "1-2", "alternativa": "Afundo com halteres"},
+        {"exercicio": "Flexora sentada", "series": 3, "reps": "10-12", "descanso": "90 s", "rir": "1", "alternativa": "Mesa flexora"},
+        {"exercicio": "Panturrilha sentada", "series": 4, "reps": "12-15", "descanso": "60 s", "rir": "0-1", "alternativa": "Panturrilha no leg press"},
+        {"exercicio": "Prancha", "series": 3, "reps": "40-60 s", "descanso": "45 s", "rir": "-", "alternativa": "Prancha lateral"},
+        {"exercicio": "Elevação de pernas ou abdominal na polia", "series": 3, "reps": "12-15", "descanso": "45-60 s", "rir": "1", "alternativa": "Abdominal máquina"}
+      ]
+    }
+  ]
+}

@@ -7,7 +7,7 @@
 <title>Ficha de treino</title>
 <style>
   :root{--bg:#060912;--card:#0d1424;--card2:#111b30;--bord:#1b2a4a;--txt:#e6edf8;--mut:#7f92b5;
-        --azul:#3b82f6;--ciano:#22d3ee;--verde:#2dd4bf;--verm:#f87171}
+        --azul:#3b82f6;--ciano:#22d3ee;--verde:#2dd4bf;--ambar:#fbbf24;--verm:#f87171}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{margin:0;color:var(--txt);font-family:system-ui,-apple-system,sans-serif;min-height:100vh;
        padding:16px 14px calc(100px + env(safe-area-inset-bottom));
@@ -19,22 +19,22 @@
   h1 small{display:block;font-size:.75rem;color:var(--mut);font-weight:400;margin-top:2px;text-transform:capitalize}
   .btn-dash{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:1.3rem;text-decoration:none;
             background:linear-gradient(135deg,var(--azul),#1d4ed8);box-shadow:0 6px 18px rgba(59,130,246,.4)}
-  h2{font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);margin:0 0 10px;font-weight:700}
+  h2{font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);margin:0;font-weight:700}
 
-  .top{display:flex;gap:10px;align-items:center;margin-bottom:12px}
-  input,select{width:100%;min-height:46px;padding:8px 12px;background:#0a1120;color:var(--txt);border:1px solid var(--bord);
-               border-radius:12px;font:inherit;font-size:16px}
+  input,select{width:100%;min-height:46px;padding:8px 12px;background:#0a1120;color:var(--txt);border:1px solid var(--bord);border-radius:12px;font:inherit;font-size:16px}
   input:focus,select:focus{outline:none;border-color:var(--azul);box-shadow:0 0 0 3px rgba(59,130,246,.25)}
-  input[type=date]{color-scheme:dark;width:auto}
+  input[type=date]{color-scheme:dark;width:auto;margin-bottom:12px}
 
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-  .chip{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--bord);background:#0a1120;color:var(--txt);
-        font:inherit;font-weight:600;cursor:pointer}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--bord);background:#0a1120;color:var(--txt);font:inherit;font-weight:600;font-size:.9rem;cursor:pointer;white-space:nowrap}
   .chip.on{background:linear-gradient(135deg,var(--azul),#1d4ed8);border-color:transparent}
-  .chip.novo{color:var(--ciano);border-style:dashed}
+  .chip.hoje:not(.on){border-color:var(--ciano)}
 
-  .bar{display:flex;justify-content:space-between;align-items:center;margin:6px 2px 10px}
-  .link{background:none;border:0;color:var(--ciano);font:inherit;font-size:.85rem;cursor:pointer;padding:6px}
+  .titulo{display:flex;justify-content:space-between;align-items:flex-end;margin:6px 2px 10px;gap:8px}
+  .titulo b{font-size:1.15rem;color:var(--ciano)}
+  .link{background:none;border:0;color:var(--ciano);font:inherit;font-size:.85rem;cursor:pointer;padding:6px;white-space:nowrap}
+  .obs{background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.35);color:var(--ambar);border-radius:12px;padding:10px 12px;font-size:.88rem;margin-bottom:12px}
 
   .ex{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--bord);border-radius:16px;padding:14px;margin-bottom:12px;
       display:grid;grid-template-columns:48px 1fr;gap:6px 12px;transition:border-color .2s,box-shadow .2s}
@@ -42,14 +42,19 @@
   .ck{width:48px;height:48px;border-radius:50%;border:2px solid var(--bord);background:#0a1120;color:transparent;font-size:1.4rem;font-weight:700;cursor:pointer;align-self:center}
   .ex.feito .ck{background:var(--verde);border-color:var(--verde);color:#02110f}
   .info{min-width:0;align-self:center}
-  .info b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .info span{font-size:.78rem;color:var(--mut)}
+  .info b{display:block;line-height:1.25}
+  .pres{display:block;font-size:.8rem;color:var(--azul);margin-top:3px}
+  .ult{display:block;font-size:.76rem;color:var(--mut);margin-top:2px}
   .ctrls{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
   .c label{display:block;font-size:.66rem;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;text-align:center}
   .c input{text-align:center;font-size:1.2rem;font-weight:700;min-height:48px;padding:6px}
   .pm{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
   .pm button{min-height:44px;border-radius:10px;border:1px solid var(--bord);background:#0a1120;color:var(--ciano);font-size:1.4rem;cursor:pointer}
   .pm button:active{background:var(--card2);transform:scale(.94)}
+  details{grid-column:1/-1;font-size:.82rem;color:var(--mut)}
+  summary{cursor:pointer;color:var(--mut);padding:4px 0;list-style:none}
+  summary::before{content:"↻ ";color:var(--ciano)}
+  details[open] summary{color:var(--txt)}
 
   .vazio{color:var(--mut);text-align:center;padding:26px 10px;font-size:.92rem;line-height:1.5}
   .extra{background:var(--card);border:1px dashed var(--bord);border-radius:16px;padding:14px;margin-bottom:12px}
@@ -73,15 +78,11 @@
     <a class="btn-dash" href="/dashboard.html" aria-label="Abrir dashboard">📊</a>
   </header>
 
-  <div class="top"><input type="date" id="data"></div>
-
+  <input type="date" id="data">
   <div class="chips" id="chipsTreino"></div>
-  <div class="hide top" id="novoBox">
-    <input id="novoNome" placeholder="Nome do treino (ex.: Treino D)">
-    <button class="chip on" id="novoOk">OK</button>
-  </div>
 
-  <div class="bar"><h2 style="margin:0" id="tit">Exercícios</h2><button class="link" id="todos">Marcar todos</button></div>
+  <div class="titulo"><b id="tit">Carregando…</b><button class="link" id="todos">Marcar todos</button></div>
+  <div class="obs hide" id="obs"></div>
   <div id="plano"></div>
 
   <div class="extra hide" id="extraBox">
@@ -106,65 +107,60 @@ const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')
 const fd = s => String(s).split('-').reverse().slice(0, 2).join('/');
 const num = v => (v === '' || v == null) ? null : Number(String(v).replace(',', '.'));
 const vibra = () => { try { navigator.vibrate?.(12); } catch (e) {} };
+const DIAS = { 1: 'Segunda', 2: 'Terça', 3: 'Quarta', 4: 'Quinta', 5: 'Sexta' };
+const STEP = { carga: 2.5, seriesFeitas: 1, repeticoes: 1 };
 
-let plano = [], treinoSel = '', treinos = [];
+let ficha = [], treinoSel = '', itens = [];
 
 function toast(msg, tipo = 'ok') {
   const t = $('toast'); t.textContent = msg; t.className = 'show ' + tipo;
   clearTimeout(toast.t); toast.t = setTimeout(() => t.className = '', 2600);
 }
 
-// ---------- chips de treino ----------
+// ---------- treinos ----------
 function renderChips() {
-  $('chipsTreino').innerHTML = treinos.map(t =>
-    `<button class="chip ${t === treinoSel ? 'on' : ''}" data-t="${esc(t)}">${esc(t)}</button>`).join('')
-    + `<button class="chip novo" data-novo="1">＋ Novo</button>`;
+  const hoje = DIAS[new Date().getDay()];
+  $('chipsTreino').innerHTML = ficha.map(t =>
+    `<button class="chip ${t.nome === treinoSel ? 'on' : ''} ${t.dia === hoje ? 'hoje' : ''}" data-t="${esc(t.nome)}">${esc(t.dia.slice(0, 3))} · ${esc(t.nome)}</button>`).join('');
 }
-$('chipsTreino').onclick = e => {
-  const b = e.target.closest('.chip'); if (!b) return;
-  if (b.dataset.novo) { $('novoBox').classList.toggle('hide'); $('novoNome').focus(); return; }
-  escolherTreino(b.dataset.t);
-};
-$('novoOk').onclick = () => {
-  const n = $('novoNome').value.trim(); if (!n) return;
-  if (!treinos.includes(n)) treinos.push(n);
-  $('novoNome').value = ''; $('novoBox').classList.add('hide');
-  escolherTreino(n);
-};
+$('chipsTreino').onclick = e => { const b = e.target.closest('.chip'); if (b) escolher(b.dataset.t); };
 
-async function escolherTreino(t) {
-  treinoSel = t; renderChips();
+async function escolher(nome) {
+  treinoSel = nome; renderChips(); $('todos').textContent = 'Marcar todos';
   try {
-    const rows = await (await fetch('/plano?treino=' + encodeURIComponent(t))).json();
-    plano = rows.map(r => ({ ...r, feito: false,
-      dica: `Última: ${r.carga} kg${r.repeticoes != null ? ' × ' + r.repeticoes : ''} · ${r.series} séries · ${fd(r.ultima)}` }));
-  } catch (e) { plano = []; toast('Não consegui carregar a ficha', 'err'); }
+    const p = await (await fetch('/plano?treino=' + encodeURIComponent(nome))).json();
+    $('tit').textContent = p.titulo;
+    $('obs').textContent = p.obs || ''; $('obs').classList.toggle('hide', !p.obs);
+    itens = p.itens.map(i => ({ ...i, seriesFeitas: i.series, feito: false, extra: false }));
+  } catch (e) { itens = []; toast('Não consegui carregar a ficha', 'err'); }
   renderPlano();
 }
 
-// ---------- lista de exercícios ----------
-const ctrl = (f, label, v, modo) => `
+// ---------- cartões ----------
+const ctrl = (f, label, v, modo, ph = '') => `
   <div class="c"><label>${label}</label>
-    <input data-f="${f}" type="number" step="any" inputmode="${modo}" value="${v ?? ''}">
+    <input data-f="${f}" type="number" step="any" inputmode="${modo}" value="${v ?? ''}" placeholder="${esc(ph)}">
     <div class="pm"><button data-a="m" data-f="${f}">−</button><button data-a="p" data-f="${f}">+</button></div></div>`;
 
 function renderPlano() {
-  $('tit').textContent = treinoSel ? treinoSel : 'Exercícios';
-  $('plano').innerHTML = plano.map((p, i) => `
+  $('plano').innerHTML = itens.map((p, i) => {
+    const pres = p.extra ? 'Exercício extra'
+      : `${p.series} × ${esc(p.reps)}${p.descanso ? ' · ⏱ ' + esc(p.descanso) : ''}${p.rir && p.rir !== '-' ? ' · RIR ' + esc(p.rir) : ''}`;
+    const ult = p.ultima ? `Última: ${p.carga} kg${p.repeticoes != null ? ' × ' + p.repeticoes : ''} (${fd(p.ultima)})` : 'Sem registro ainda';
+    return `
     <div class="ex ${p.feito ? 'feito' : ''}" data-i="${i}">
       <button class="ck" data-a="ck" aria-label="Marcar como feito">✓</button>
-      <div class="info"><b>${esc(p.exercicio)}</b><span>${esc(p.dica || 'Exercício novo')}</span></div>
-      <div class="ctrls">${ctrl('carga', 'Carga kg', p.carga, 'decimal')}${ctrl('repeticoes', 'Reps', p.repeticoes, 'numeric')}${ctrl('series', 'Séries', p.series, 'numeric')}</div>
-    </div>`).join('') ||
-    `<div class="vazio">${treinoSel
-      ? 'Treino novo, sem histórico ainda.<br>Adicione os exercícios em “＋ Exercício extra”.<br>Da próxima vez eles aparecem aqui sozinhos.'
-      : 'Escolha o treino de hoje 👆'}</div>`;
+      <div class="info"><b>${esc(p.exercicio)}</b><span class="pres">${pres}</span><span class="ult">${ult}</span></div>
+      <div class="ctrls">${ctrl('carga', 'Carga kg', p.carga, 'decimal')}${ctrl('seriesFeitas', 'Séries', p.seriesFeitas, 'numeric')}${ctrl('repeticoes', 'Reps', p.repeticoes, 'numeric', p.extra ? '' : p.reps)}</div>
+      ${p.alternativa ? `<details><summary>Alternativa</summary>${esc(p.alternativa)}</details>` : ''}
+    </div>`;
+  }).join('') || '<div class="vazio">Escolha o treino de hoje 👆</div>';
   atualizaBarra();
 }
 
 function atualizaBarra() {
-  const f = plano.filter(p => p.feito);
-  const s = f.reduce((a, p) => a + (p.series || 1), 0);
+  const f = itens.filter(p => p.feito);
+  const s = f.reduce((a, p) => a + (p.seriesFeitas || 1), 0);
   $('salvar').disabled = !f.length;
   $('salvar').textContent = f.length ? `💾 Salvar ${f.length} exercício${f.length > 1 ? 's' : ''} (${s} séries)` : '💾 Salvar treino';
 }
@@ -172,20 +168,20 @@ function atualizaBarra() {
 $('plano').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const card = b.closest('.ex'); const i = Number(card.dataset.i); const a = b.dataset.a;
-  if (a === 'ck') { plano[i].feito = !plano[i].feito; card.classList.toggle('feito', plano[i].feito); vibra(); atualizaBarra(); }
+  if (a === 'ck') { itens[i].feito = !itens[i].feito; card.classList.toggle('feito', itens[i].feito); vibra(); atualizaBarra(); }
   else if (a === 'm' || a === 'p') {
-    const f = b.dataset.f, passo = f === 'carga' ? 2.5 : 1;
-    const v = Math.max(0, (num(plano[i][f]) || 0) + (a === 'p' ? passo : -passo));
-    plano[i][f] = v; card.querySelector(`input[data-f="${f}"]`).value = v; vibra(); atualizaBarra();
+    const f = b.dataset.f;
+    const v = Math.max(0, (num(itens[i][f]) || 0) + (a === 'p' ? STEP[f] : -STEP[f]));
+    itens[i][f] = v; card.querySelector(`input[data-f="${f}"]`).value = v; vibra(); atualizaBarra();
   }
 });
 $('plano').addEventListener('input', e => {
   const inp = e.target.closest('input'); if (!inp) return;
-  plano[Number(inp.closest('.ex').dataset.i)][inp.dataset.f] = num(inp.value); atualizaBarra();
+  itens[Number(inp.closest('.ex').dataset.i)][inp.dataset.f] = num(inp.value); atualizaBarra();
 });
 $('todos').onclick = () => {
-  const tudo = plano.length && plano.every(p => p.feito);
-  plano.forEach(p => p.feito = !tudo); renderPlano();
+  const tudo = itens.length && itens.every(p => p.feito);
+  itens.forEach(p => p.feito = !tudo); renderPlano();
   $('todos').textContent = tudo ? 'Marcar todos' : 'Desmarcar todos';
 };
 
@@ -193,31 +189,23 @@ $('todos').onclick = () => {
 $('extra').onclick = () => { $('extraBox').classList.toggle('hide'); $('exNome').focus(); };
 $('exOk').onclick = async () => {
   const nome = $('exNome').value.trim(); if (!nome) return toast('Digite o nome do exercício', 'err');
-  if (plano.some(p => p.exercicio.toLowerCase() === nome.toLowerCase())) return toast('Esse exercício já está na lista', 'err');
-  let item = { exercicio: nome, grupo_muscular: $('exGrupo').value || null, carga: null, repeticoes: null, series: 3, feito: true, dica: 'Exercício extra' };
+  if (itens.some(p => p.exercicio.toLowerCase() === nome.toLowerCase())) return toast('Esse exercício já está na lista', 'err');
+  let item = { exercicio: nome, grupo_muscular: $('exGrupo').value || null, carga: null, repeticoes: null, seriesFeitas: 3, feito: true, extra: true, ultima: null };
   try {
     const r = await (await fetch('/treinos?limit=1&exercicio=' + encodeURIComponent(nome))).json();
-    if (r.length) {
-      const u = r[0];
-      item = { ...item, carga: u.carga, repeticoes: u.repeticoes, grupo_muscular: item.grupo_muscular || u.grupo_muscular,
-               dica: `Última: ${u.carga} kg${u.repeticoes != null ? ' × ' + u.repeticoes : ''} (${fd(u.data)})` };
-    }
+    if (r.length) item = { ...item, carga: r[0].carga, repeticoes: r[0].repeticoes, ultima: r[0].data, grupo_muscular: item.grupo_muscular || r[0].grupo_muscular };
   } catch (e) {}
-  plano.push(item); $('exNome').value = ''; $('exGrupo').value = ''; $('extraBox').classList.add('hide'); renderPlano();
+  itens.push(item); $('exNome').value = ''; $('exGrupo').value = ''; $('extraBox').classList.add('hide'); renderPlano();
 };
 
 // ---------- salvar ----------
 $('salvar').onclick = async () => {
-  if (!treinoSel) return toast('Escolha o treino', 'err');
   const data = $('data').value; if (!data) return toast('Informe a data', 'err');
-  const feitos = plano.filter(p => p.feito);
-  const semCarga = feitos.find(p => p.carga == null || isNaN(p.carga));
-  if (semCarga) return toast(`Informe a carga de ${semCarga.exercicio} (0 = peso do corpo)`, 'err');
-
+  const feitos = itens.filter(p => p.feito);
   const corpo = [];
   feitos.forEach(p => {
-    for (let k = 0; k < Math.max(1, p.series || 1); k++)
-      corpo.push({ data, treino: treinoSel, exercicio: p.exercicio, carga: p.carga,
+    for (let k = 0; k < Math.max(1, p.seriesFeitas || 1); k++)
+      corpo.push({ data, treino: treinoSel, exercicio: p.exercicio, carga: p.carga ?? 0,
                    repeticoes: p.repeticoes ?? null, grupo_muscular: p.grupo_muscular || null });
   });
   $('salvar').disabled = true;
@@ -225,8 +213,7 @@ $('salvar').onclick = async () => {
     const r = await fetch('/treinos', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) });
     if (!r.ok) throw new Error('Erro ' + r.status);
     toast(`✅ ${corpo.length} séries salvas!`);
-    await escolherTreino(treinoSel);          // recarrega já com os valores de hoje
-    $('todos').textContent = 'Marcar todos';
+    await escolher(treinoSel);
   } catch (e) { toast('Não salvou: ' + e.message, 'err'); atualizaBarra(); }
 };
 
@@ -236,19 +223,21 @@ async function init() {
   $('data').value = iso(hoje);
   $('hoje').textContent = hoje.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
   try {
+    ficha = await (await fetch('/ficha')).json();
     const f = await (await fetch('/filtros')).json();
-    treinos = f.treinos;
     $('listaEx').innerHTML = f.exercicios.map(e => `<option value="${esc(e)}">`).join('');
-  } catch (e) {}
-  renderChips(); renderPlano();
-  // sugere o treino da vez: o seguinte ao último que você fez
-  try {
-    const ult = await (await fetch('/treinos?limit=1')).json();
-    if (ult.length && treinos.length) {
-      const prox = treinos[(treinos.indexOf(ult[0].treino) + 1) % treinos.length];
-      escolherTreino(prox);
-    }
-  } catch (e) {}
+  } catch (e) { toast('Não consegui carregar a ficha', 'err'); return; }
+
+  // sugestão: treino do dia da semana; no fim de semana, o seguinte ao último feito
+  let sug = ficha.find(t => t.dia === DIAS[hoje.getDay()]);
+  if (!sug) {
+    try {
+      const ult = await (await fetch('/treinos?limit=1')).json();
+      const i = ult.length ? ficha.findIndex(t => t.nome === ult[0].treino) : -1;
+      sug = ficha[(i + 1) % ficha.length];
+    } catch (e) { sug = ficha[0]; }
+  }
+  escolher(sug.nome);
 }
 init();
 </script>

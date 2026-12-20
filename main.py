@@ -4,7 +4,8 @@ from fastapi import FastAPI, Depends, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
-from sqlalchemy import text
+import json, pathlib
+from sqlalchemy import text, bindparam
 from sqlalchemy.orm import Session
 from db import get_db, registrar, Serie, Exercicio
 
@@ -159,30 +160,31 @@ def grupos(f=Depends(F), db: Session = Depends(get_db)):
         SELECT COALESCE(grupo_muscular, 'Sem grupo') AS grupo,
                COUNT(*) AS series, ROUND(SUM(volume)) AS volume
         FROM v_series WHERE {w} GROUP BY 1 ORDER BY series DESC""", p)
+FICHA = json.loads((pathlib.Path(__file__).parent / "ficha.json").read_text(encoding="utf-8"))["treinos"]
+
+@app.get("/ficha")
+def ficha():
+    return [{"nome": t["nome"], "dia": t["dia"], "titulo": t["titulo"],
+             "obs": t.get("obs"), "exercicios": len(t["itens"])} for t in FICHA]
+
 @app.get("/plano")
 def plano(treino: str, db: Session = Depends(get_db)):
-    """Monta a ficha do treino a partir das últimas 5 sessões dele."""
-    datas = [str(r[0]) for r in db.execute(text(
-        "SELECT DISTINCT data FROM v_series WHERE treino = :t ORDER BY data DESC LIMIT 5"), {"t": treino})]
-    if not datas:
-        return []
-    rows = q(db, """SELECT serie_id, data, exercicio, grupo_muscular, carga, repeticoes
-                    FROM v_series WHERE treino = :t AND data >= :d
-                    ORDER BY data, serie_id""", {"t": treino, "d": min(datas)})
-    por = {}
+    t = next((x for x in FICHA if x["nome"] == treino), None)
+    if not t:
+        return {"treino": treino, "titulo": treino, "obs": None, "itens": []}
+    nomes = [i["exercicio"] for i in t["itens"]]
+    rows = db.execute(
+        text("SELECT exercicio, carga, repeticoes, data FROM v_series "
+             "WHERE exercicio IN :n ORDER BY data DESC, serie_id DESC")
+        .bindparams(bindparam("n", expanding=True)), {"n": nomes}).mappings().all()
+    ultima = {}
     for r in rows:
-        por.setdefault(r["exercicio"], []).append(r)
-    out = []
-    for nome, rs in por.items():
-        ultima = max(str(r["data"]) for r in rs)
-        da_ultima = [r for r in rs if str(r["data"]) == ultima]
-        fim = da_ultima[-1]
-        out.append({"exercicio": nome, "grupo_muscular": fim["grupo_muscular"],
-                    "carga": fim["carga"], "repeticoes": fim["repeticoes"],
-                    "series": len(da_ultima), "ultima": ultima,
-                    "_ordem": min(r["serie_id"] for r in da_ultima)})
-    out.sort(key=lambda x: x["_ordem"])
-    for o in out:
-        o.pop("_ordem")
-    return out
+        ultima.setdefault(r["exercicio"], r)      # primeira ocorrência = a mais recente
+    itens = []
+    for i in t["itens"]:
+        u = ultima.get(i["exercicio"])
+        itens.append({**i, "carga": u["carga"] if u else None,
+                      "repeticoes": u["repeticoes"] if u else None,
+                      "ultima": str(u["data"]) if u else None})
+    return {"treino": t["nome"], "titulo": t["titulo"], "obs": t.get("obs"), "itens": itens}
 app.mount("/", StaticFiles(directory="static", html=True), name="static")
